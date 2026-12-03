@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Strength Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Password Strength Analyzer</h1>
+
+        <p>Check your password security and improve its strength.</p>
+
+        <form method="POST">
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="toggle-btn"
+                    onclick="togglePassword()"
+                >
+                    Show
+                </button>
+
+            </div>
+
+            <button type="submit" class="check-btn">
+                Check Password
+            </button>
+
+        </form>
+
+        {% if strength %}
+
+            <div class="result">
+
+                <h2 class="{{ strength|lower }}">
+                    Password Strength: {{ strength }}
+                </h2>
+
+                <div class="strength-bar">
+                    <div class="strength-fill {{ strength|lower }}"></div>
+                </div>
+
+                {% if suggestions %}
+
+                    <h3>Suggestions to Improve:</h3>
+
+                    <ul>
+                        {% for suggestion in suggestions %}
+                            <li>{{ suggestion }}</li>
+                        {% endfor %}
+                    </ul>
+
+                {% else %}
+
+                    <p class="success-message">
+                        Your password meets all basic checks!
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+        <div class="security-note">
+            <p>Security Tip: Never share your passwords with anyone.</p>
+        </div>
+
+    </div>
+
+    <script>
+
+        function togglePassword() {
+
+            let password = document.getElementById("password");
+
+            let button = document.querySelector(".toggle-btn");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                button.innerText = "Hide";
+
+            } else {
+
+                password.type = "password";
+                button.innerText = "Show";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
